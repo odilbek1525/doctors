@@ -1,0 +1,267 @@
+/* навигатор */
+.nav__menu {
+    background: #dce9e2;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav__menu--scrolled {
+    background: #00856f;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+}
+
+.nav__links {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    flex: 1;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-link {
+    position: relative;
+    font-weight: 400;
+    font-size: 16px;
+    color: #00856f;
+    transition: color 0.3s ease;
+}
+
+.nav__menu--scrolled .nav-link {
+    color: #f7f9f9;
+}
+
+.nav__menu--scrolled .nav-link:hover {
+    color: #f7f9f9;
+}
+
+.nav-link:hover {
+    color: #00453a;
+    font-weight: 700;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: black;
+    transition: width 0.3s;
+}
+
+.nav-indicator {
+    position: absolute;
+    bottom: -24px;
+    height: 2px;
+    background: #00856f;
+    transition: left 0.3s ease, width 0.3s ease;
+}
+
+.nav__menu--scrolled .nav-indicator {
+    background: #f7f9f9;
+}
+
+.nav__button {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 1.5px solid #00856f;
+    border-radius: 50px;
+    color: #00856f;
+    background: transparent;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 24px;
+}
+
+.nav__menu--scrolled .nav__button {
+    color: white;
+    border-color: white;
+}
+
+.nav__menu--scrolled .nav__button:hover {
+    color: #00856f;
+    background: white;
+}
+
+.nav__button:hover {
+    color: white;
+    background: #00856f;
+}
+
+.nav__menu--scrolled .nav__button .button-mobile {
+    color: #00856f;
+}
+
+.burger {
+    display: none;
+    background: transparent;
+}
+
+.nav__logo-white {
+    display: none;
+}
+
+.nav__items {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+}
+
+.button-mobile {
+    display: none;
+}
+
+.nav__socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    display: none;
+}
+
+// адаптация-навигатор
+
+@media (max-width: 992px) {
+    .nav__button {
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .button-desktop {
+        display: none;
+    }
+
+    .button-mobile {
+        display: inline;
+    }
+
+
+
+
+    .nav__links {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #00856f;
+        gap: 48px;
+        overflow-y: auto;
+
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+
+        transform: translateX(-100%);
+        transition: transform 0.35s ease;
+        z-index: 50;
+    }
+
+    .nav__button {
+    box-sizing: border-box;
+    position: static;
+    transform: none;
+    transition: 0.35s ease;
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    color: #00856f;
+    border-color: white;
+    background: white;
+    align-self: center;
+    border-radius: 40px;
+    padding: 16px 32px;
+    width: 275px;
+    height: 55px;
+    margin-bottom: 24px;
+    margin-left: 0;
+    white-space: nowrap;
+    }
+
+    .nav__links--open,
+    .nav__button--open {
+        transform: translateX(0);
+    }
+
+    .nav-indicator {
+        display: none;
+    }
+
+    .burger {
+        display: block;
+        margin-left: auto;
+        position: relative;
+        z-index: 0;
+    }
+
+    .nav__logo-white {
+        display: block;
+        margin-top: 27px;
+        margin-left: 24px;
+    }
+
+    .nav-link {
+        font-weight: 700;
+        font-size: 24px;
+        text-align: center;
+        color: #fffaf1;
+    }
+
+    .menu-close {
+        position: fixed;
+        top: 16px;
+        right: 24px;
+        background: transparent;
+        z-index: 50;
+    }
+
+    .nav__items {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        flex: 1;
+        gap: 48px;
+    }
+
+    .nav__socials {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        flex-shrink: 0;
+        margin-top: auto;
+        margin-bottom: 30px;
+    }
+
+    .nav__socials img {
+        display: block;
+    }
+
+}
